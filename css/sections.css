@@ -1,23 +1,50 @@
 /* =========================================
    About Section (static, always-visible)
    ========================================= */
-.about-header {
-    margin-bottom: 36px;
+
+/* Soft decorative glow so the section isn't flat white space */
+#profile {
+    position: relative;
+    overflow: hidden;
 }
 
-.about-name {
-    font-size: clamp(2.2rem, 2vw + 1.8rem, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--color-text-primary);
+#profile::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(127, 82, 255, 0.2) 0%, transparent 70%);
+    filter: blur(60px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.about-layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-eyebrow {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-primary);
     margin-bottom: 14px;
 }
 
-.about-name-underline {
-    width: 40px;
-    height: 3px;
-    background: var(--color-primary);
-    margin-bottom: 18px;
+.about-name {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--color-text-primary);
+    margin-bottom: 22px;
 }
 
 .about-meta {
@@ -25,6 +52,7 @@
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
+    margin-bottom: 28px;
 }
 
 .about-birthdate {
@@ -44,18 +72,31 @@
     font-weight: 600;
     padding: 6px 14px;
     border-radius: 20px;
-    border: 1px solid var(--color-border);
-    color: var(--color-text-secondary);
 }
 
-.about-body {
-    display: block;
+.about-tag-primary {
+    background: var(--color-primary);
+    color: #FFFFFF;
+    border: none;
 }
 
-.about-body::after {
-    content: '';
-    display: table;
-    clear: both;
+.about-tag-secondary {
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.about-photo-col {
+    display: flex;
+    justify-content: center;
+}
+
+.about-photo {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 20px 44px -16px rgba(20, 20, 30, 0.28);
 }
 
 .about-img {
@@ -67,33 +108,20 @@
     z-index: 1;
 }
 
-/* Intro Styles (Reuse existing refined styles) */
-.section-tag {
-    display: inline-block;
-    padding: 6px 16px;
-    border-radius: 30px;
-    background: rgba(127, 82, 255, 0.1);
-    color: #7F52FF;
-    font-weight: 600;
-    font-size: 0.9rem;
-    margin-bottom: 24px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
 .about-bio p {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     color: var(--color-text-secondary);
-    line-height: 1.75;
+    line-height: 1.8;
     letter-spacing: -0.01em;
     margin-bottom: 1.3rem;
     word-break: keep-all;
 }
 
 .about-bio strong {
-    color: var(--color-primary);
+    background: linear-gradient(180deg, transparent 60%, rgba(127, 82, 255, 0.22) 60%);
+    color: var(--color-text-primary);
     font-weight: 700;
-    position: relative;
+    padding: 0 2px;
 }
 
 /* Computed Skills Grid (Compact Version) */
@@ -135,26 +163,29 @@
 
 /* Responsive */
 @media (max-width: 900px) {
-    .about-header {
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
         text-align: center;
     }
 
-    .about-name-underline {
-        margin-left: auto;
-        margin-right: auto;
+    .about-photo-col {
+        order: -1;
+    }
+
+    .about-photo {
+        width: 220px;
+        height: 220px;
+        margin: 0 auto;
     }
 
     .about-meta {
         justify-content: center;
     }
 
-    .about-photo {
-        float: none;
-        margin: 0 auto 24px;
-    }
-
     .about-bio p {
-        font-size: 1.05rem;
+        font-size: 1rem;
+        text-align: left;
     }
 }
 
@@ -239,26 +270,7 @@
     margin-top: 2px;
 }
 
-/* Small circular photo, floated so the bio text wraps around it.
-   Padding shrinks the face within the circle instead of filling it edge-to-edge. */
-.about-photo {
-    position: relative;
-    z-index: 1;
-    float: left;
-    width: 140px;
-    height: 140px;
-    box-sizing: border-box;
-    padding: 12px;
-    border-radius: 50%;
-    overflow: hidden;
-    margin: 4px 28px 16px 0;
-    border: 1px solid var(--color-border);
-    background: var(--color-bg-elevated);
-    box-shadow: 0 10px 24px -10px rgba(20, 20, 30, 0.25);
-}
-
 .about-photo .about-img {
-    border-radius: 50%;
     display: block;
 }
 

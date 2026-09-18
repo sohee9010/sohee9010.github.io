@@ -100,34 +100,37 @@
 <section class="section" id="profile" style="padding-top: 100px;">
   <div class="container">
 
-    <!-- Intro: name header + photo + bio, always visible -->
-    <div class="about-header">
-      <h2 class="about-name">박소희</h2>
-      <div class="about-name-underline"></div>
-      <div class="about-meta">
-        <span class="about-birthdate"><!-- TODO: 실제 생년월일로 교체 -->2003.09.10</span>
-        <div class="about-tags">
-          <span class="about-tag">Frontend Developer</span>
-          <span class="about-tag">React</span>
+    <!-- Intro: name/tags/bio (left) + bigger photo (right) -->
+    <div class="about-layout">
+      <div class="about-text">
+        <span class="about-eyebrow">About Me</span>
+        <h2 class="about-name">박소희</h2>
+
+        <div class="about-meta">
+          <span class="about-birthdate"><!-- TODO: 실제 생년월일로 교체 -->2003.09.10</span>
+          <div class="about-tags">
+            <span class="about-tag about-tag-primary">Frontend Developer</span>
+            <span class="about-tag about-tag-secondary">React</span>
+          </div>
+        </div>
+
+        <div class="about-bio">
+          <p>
+            단순한 기능 구현을 넘어, 코드에 감각을 더해
+            <strong>사용자 경험(UX)</strong>을 완성하는 개발자 박소희입니다.
+          </p>
+          <p>
+            탄탄한 <strong>서버 설계</strong>부터 <strong>주도적인 팀 프로젝트</strong> 경험까지,
+            개발과 디자인의 언어를 모두 이해하는 <strong>올라운더</strong>로서
+            프로젝트의 완성도를 높입니다.
+          </p>
         </div>
       </div>
-    </div>
 
-    <div class="about-body">
-      <div class="about-photo">
-        <img src="images/2026 취업사진.jpg" alt="Sohee Park" class="about-img">
-      </div>
-
-      <div class="about-bio">
-        <p>
-          단순한 기능 구현을 넘어, 코드에 감각을 더해
-          <strong>사용자 경험(UX)</strong>을 완성하는 개발자 박소희입니다.
-        </p>
-        <p>
-          탄탄한 <strong>서버 설계</strong>부터 <strong>주도적인 팀 프로젝트</strong> 경험까지,
-          개발과 디자인의 언어를 모두 이해하는 <strong>올라운더</strong>로서
-          프로젝트의 완성도를 높입니다.
-        </p>
+      <div class="about-photo-col">
+        <div class="about-photo">
+          <img src="images/2026 취업사진.jpg" alt="Sohee Park" class="about-img">
+        </div>
       </div>
     </div>
 
