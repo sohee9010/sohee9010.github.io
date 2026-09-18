@@ -1,0 +1,36 @@
+/* ===================================
+   Layout & Components
+   =================================== */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+}
+
+.section {
+    padding: var(--space-2xl) 0;
+}
+
+.section-header {
+    margin-bottom: var(--space-xl);
+}
+
+.section-header h2 {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 22px;
+}
+
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+.section-header p {
+    margin-top: 6px;
+}

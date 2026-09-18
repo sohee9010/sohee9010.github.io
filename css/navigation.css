@@ -1,0 +1,212 @@
+/* ===================================
+   Navigation (Modern Center-Aligned)
+   =================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 10, 15, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Hidden while scrolling down; slides back in on scroll-up */
+.navbar.nav-hidden {
+    transform: translateY(-100%);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 48px;
+}
+
+.nav-logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+}
+
+.nav-logo-dot {
+    color: var(--color-primary);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    transition: color 0.2s ease;
+}
+
+.nav-link-num {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #FFFFFF;
+}
+
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 8px;
+    font-size: 1.3rem;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+/* Mobile slide-in drawer */
+.nav-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(380px, 78vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(247, 247, 250, 0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: -12px 0 48px rgba(20, 20, 30, 0.18);
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    z-index: 1100;
+}
+
+.nav-drawer.active {
+    transform: translateX(0);
+}
+
+.nav-drawer-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+}
+
+.nav-drawer-menu .nav-link {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.4rem;
+    color: var(--color-text-secondary);
+}
+
+.nav-drawer-menu .nav-link:hover,
+.nav-drawer-menu .nav-link.active {
+    color: var(--color-text-primary);
+}
+
+.nav-drawer-menu .nav-link-num {
+    font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-content {
+        padding: 16px 24px;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+}
+
+/* ===================================
+   Right-side Table of Contents
+   =================================== */
+.side-toc {
+    position: fixed;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.side-toc-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--color-text-muted);
+    padding: 12px 20px;
+    border-radius: 30px;
+    transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.side-toc-tick {
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-border-hover);
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+
+.side-toc-link:hover {
+    color: var(--color-text-primary);
+    background: rgba(127, 82, 255, 0.1);
+}
+
+.side-toc-link.active {
+    color: #fff;
+    background: var(--gradient-main);
+    box-shadow: 0 10px 24px rgba(127, 82, 255, 0.35);
+}
+
+.side-toc-link.active .side-toc-tick {
+    width: 28px;
+    background: #fff;
+}
+
+@media (max-width: 1600px) {
+    .side-toc {
+        right: 20px;
+    }
+
+    .side-toc-text {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .side-toc {
+        display: none;
+    }
+}

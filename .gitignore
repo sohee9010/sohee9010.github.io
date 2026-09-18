@@ -1,0 +1,12 @@
+node_modules/
+.idea/
+.DS_Store
+*.log
+git_status.txt
+test.txt
+.claude/
+carousel
+
+# Personal résumé documents — not linked from the site, kept out of the public repo
+files/박소희_이력서(웹).hwp
+images/잡코리아이력서_20260918.pdf

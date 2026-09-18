@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="컴퓨터공학과 4학년 학생의 포트폴리오 - 프로젝트, 기술 스택, 경력을 소개합니다.">
+  <meta name="keywords" content="포트폴리오, 컴퓨터공학, 웹 개발, 프론트엔드">
+  <meta name="author" content="박소희">
+  <meta name="theme-color" content="#0A0A0F">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="박소희 - 웹개발자">
+  <meta property="og:description" content="컴퓨터공학과 4학년 학생의 포트폴리오">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+
+  <!-- Fonts: Pretendard — the standard for Korean dev portfolios (clean Korean + Latin) -->
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+
+  <title>박소희 - 웹개발자</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/contact-enhanced.css">
+</head>
+
+<!-- Navigation -->
+<header class="navbar">
+  <nav class="nav-content">
+    <a href="#" class="nav-logo">ParkSohee <span class="nav-logo-dot">Portfolio</span></a>
+
+    <ol class="nav-menu">
+      <li><a href="#profile" class="nav-link"><span class="nav-link-num">01.</span>About</a></li>
+      <li><a href="#experience" class="nav-link"><span class="nav-link-num">02.</span>Experience</a></li>
+      <li><a href="#skills" class="nav-link"><span class="nav-link-num">03.</span>Skills</a></li>
+      <li><a href="#projects" class="nav-link"><span class="nav-link-num">04.</span>Projects</a></li>
+      <li><a href="#contact" class="nav-link"><span class="nav-link-num">05.</span>Contact</a></li>
+    </ol>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <aside class="nav-drawer" id="navMenu">
+    <ol class="nav-drawer-menu">
+      <li><a href="#profile" class="nav-link"><span class="nav-link-num">01.</span>About</a></li>
+      <li><a href="#experience" class="nav-link"><span class="nav-link-num">02.</span>Experience</a></li>
+      <li><a href="#skills" class="nav-link"><span class="nav-link-num">03.</span>Skills</a></li>
+      <li><a href="#projects" class="nav-link"><span class="nav-link-num">04.</span>Projects</a></li>
+      <li><a href="#contact" class="nav-link"><span class="nav-link-num">05.</span>Contact</a></li>
+    </ol>
+  </aside>
+</header>
+
+<!-- Right-side Table of Contents -->
+<nav class="side-toc" id="sideToc" aria-label="Table of contents">
+  <a href="#profile" class="side-toc-link"><span class="side-toc-text">About</span><span class="side-toc-tick"></span></a>
+  <a href="#experience" class="side-toc-link"><span class="side-toc-text">Experience</span><span class="side-toc-tick"></span></a>
+  <a href="#skills" class="side-toc-link"><span class="side-toc-text">Skills</span><span class="side-toc-tick"></span></a>
+  <a href="#projects" class="side-toc-link"><span class="side-toc-text">Projects</span><span class="side-toc-tick"></span></a>
+  <a href="#contact" class="side-toc-link"><span class="side-toc-text">Contact</span><span class="side-toc-tick"></span></a>
+</nav>
+
+<!-- Hero Section (Minimal Typography Intro) -->
+<section class="hero">
+  <div id="hero-ribbon-bg" class="hero-ribbon-bg"></div>
+  <div class="container hero-intro">
+    <span class="hero-eyebrow">안녕하세요, 저는 웹개발자</span>
+
+    <h1 class="hero-headline">박소희<span class="hero-headline-suffix">입니다.</span></h1>
+
+    <p class="hero-tagline">
+      사용자가 느끼는 경험과 그 뒤의 <span class="text-gradient">코드 흐름</span>을 함께 고민하며,<br>
+      끊임없이 배우고 만들어나갑니다.
+    </p>
+
+    <p class="hero-tag">
+      PORTFOLIO / 2026
+    </p>
+
+    <div class="hero-social">
+      <a href="https://github.com/sohee9010" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="mailto:1545thgml@naver.com" class="copy-email" data-copy-email="1545thgml@naver.com" aria-label="이메일 주소 복사"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- Profile Section -->
+<section class="section" id="profile" style="padding-top: 100px;">
+  <div class="container">
+
+    <!-- Intro: name header + photo + bio, always visible -->
+    <div class="about-header">
+      <h2 class="about-name">박소희</h2>
+      <div class="about-name-underline"></div>
+      <div class="about-meta">
+        <span class="about-birthdate"><!-- TODO: 실제 생년월일로 교체 -->2003.09.10</span>
+        <div class="about-tags">
+          <span class="about-tag">Frontend Developer</span>
+          <span class="about-tag">React</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-body">
+      <div class="about-photo">
+        <img src="images/2026 취업사진.jpg" alt="Sohee Park" class="about-img">
+      </div>
+
+      <div class="about-bio">
+        <p>
+          단순한 기능 구현을 넘어, 코드에 감각을 더해
+          <strong>사용자 경험(UX)</strong>을 완성하는 개발자 박소희입니다.
+        </p>
+        <p>
+          탄탄한 <strong>서버 설계</strong>부터 <strong>주도적인 팀 프로젝트</strong> 경험까지,
+          개발과 디자인의 언어를 모두 이해하는 <strong>올라운더</strong>로서
+          프로젝트의 완성도를 높입니다.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Experience Section -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-header">
+      <h2>Experience</h2>
+    </div>
+
+    <div class="career-wrapper">
+      <!-- Timeline Column -->
+      <div class="timeline-section" style="width: 100%; max-width: 800px; margin: 0 auto;">
+        <div class="timeline" id="timeline-container">
+          <!-- Timeline items will be dynamically inserted here -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Skills Section -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <h2>Skills</h2>
+      <p>실제 프로젝트에 활용한 기술 스택입니다.</p>
+    </div>
+
+    <div class="skills-panel">
+      <div class="skills-tabs" id="skillsTabs">
+        <button class="skills-tab active" data-cat="language">Language</button>
+        <button class="skills-tab" data-cat="frontend">Frontend</button>
+        <button class="skills-tab" data-cat="backend">Backend</button>
+        <button class="skills-tab" data-cat="database">Database</button>
+        <button class="skills-tab" data-cat="etc">ETC</button>
+      </div>
+
+      <div class="skills-content" id="skillsContent">
+        <div class="skills-group active" data-cat="language">
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#F7DF1E"><i class="fab fa-js" style="color:#F7DF1E"></i></span>
+            <div>
+              <h4>JavaScript</h4>
+              <p>ES6+ 문법을 활용해 비동기 처리와 모듈화된 코드를 작성할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#3178C6"><i class="fab fa-js" style="color:#3178C6"></i></span>
+            <div>
+              <h4>TypeScript</h4>
+              <p>타입을 정의해 안정적인 코드를 작성하며, 제네릭과 인터페이스를 활용할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#3DDC84"><i class="fab fa-android" style="color:#3DDC84"></i></span>
+            <div>
+              <h4>Kotlin</h4>
+              <p>Android 네이티브 앱을 처음부터 끝까지 설계하고 개발할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#007396"><i class="fab fa-java" style="color:#007396"></i></span>
+            <div>
+              <h4>Java</h4>
+              <p>객체지향 문법을 활용해 Android 앱의 로직과 생명주기를 구현할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#3776AB"><i class="fab fa-python" style="color:#3776AB"></i></span>
+            <div>
+              <h4>Python</h4>
+              <p>AI 도구 연동과 간단한 자동화 스크립트 작성에 활용할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-group" data-cat="frontend">
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#61DAFB"><i class="fab fa-react" style="color:#61DAFB"></i></span>
+            <div>
+              <h4>React</h4>
+              <p>컴포넌트 기반으로 UI를 설계하고 상태 관리를 통해 인터랙티브한 화면을 구현할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#17171D"><i class="fas fa-layer-group" style="color:#17171D"></i></span>
+            <div>
+              <h4>Next.js</h4>
+              <p>라우팅과 렌더링 구조를 활용해 실제 서비스 수준의 웹 프로젝트를 구축할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#17171D"><i class="fas fa-cube" style="color:#17171D"></i></span>
+            <div>
+              <h4>Three.js</h4>
+              <p>WebGL 기반 3D 인터랙티브 콘텐츠를 웹캠 제스처 등과 연동해 구현할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#E34F26"><i class="fab fa-html5" style="color:#E34F26"></i></span>
+            <div>
+              <h4>HTML / CSS</h4>
+              <p>시맨틱 마크업과 반응형 레이아웃을 활용해 화면을 구현할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-group" data-cat="backend">
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#339933"><i class="fab fa-node-js" style="color:#339933"></i></span>
+            <div>
+              <h4>Node.js</h4>
+              <p>REST API를 설계하고 서버 로직을 구현할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#3ECF8E"><i class="fas fa-bolt" style="color:#3ECF8E"></i></span>
+            <div>
+              <h4>Supabase</h4>
+              <p>인증, 데이터베이스, 실시간 기능을 직접 연동해 백엔드까지 고려한 개발을 할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-group" data-cat="database">
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#4479A1"><i class="fas fa-database" style="color:#4479A1"></i></span>
+            <div>
+              <h4>SQLite</h4>
+              <p>Android 앱의 로컬 데이터베이스를 설계하고 관계형 구조로 관리할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#FFA726"><i class="fas fa-fire" style="color:#FFA726"></i></span>
+            <div>
+              <h4>Firebase</h4>
+              <p>실시간 데이터베이스와 호스팅을 활용해 서비스를 배포할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-group" data-cat="etc">
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#F05032"><i class="fab fa-git-alt" style="color:#F05032"></i></span>
+            <div>
+              <h4>Git</h4>
+              <p>브랜치 전략을 활용해 팀 프로젝트에서 협업하고 버전을 관리할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#F24E1E"><i class="fab fa-figma" style="color:#F24E1E"></i></span>
+            <div>
+              <h4>Figma</h4>
+              <p>디자인 시안을 확인하고 디자이너와 원활하게 협업할 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="skill-detail">
+            <span class="skill-detail-icon" style="--c:#17171D"><i class="fas fa-book" style="color:#17171D"></i></span>
+            <div>
+              <h4>Notion</h4>
+              <p>프로젝트 문서화와 팀 협업 관리에 활용할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Projects Section -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <h2>Projects</h2>
+      <p>직접 기획하고 만든 프로젝트들입니다.</p>
+    </div>
+
+    <!-- Project List (row-based, image + text) -->
+    <div class="project-list" id="project-viewport-grid">
+      <!-- Project rows injected by JS -->
+    </div>
+
+    <!-- Sub Projects: compact list, no banner image -->
+    <div class="sub-projects">
+      <h3 class="sub-projects-heading">Sub Projects</h3>
+      <div class="project-sublist" id="project-sublist">
+        <!-- Sub project rows injected by JS -->
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Awards & Certifications Section -->
+<section class="section" id="awards">
+  <div class="container">
+    <div class="section-header">
+      <h2>Awards &amp; Certifications</h2>
+    </div>
+
+    <div class="award-list">
+      <div class="award-row">
+        <span class="award-row-date">2025</span>
+        <div>
+          <h4 class="award-row-title">취업디자인상 (1등)</h4>
+          <p class="award-row-desc">대학일자리플러스센터 · 취업 커리어맵 및 취업 연계 교육, 체계적인 계획 및 발표로 수상</p>
+        </div>
+      </div>
+      <div class="award-row">
+        <span class="award-row-date">2025</span>
+        <div>
+          <h4 class="award-row-title">KDT 프로젝트 평가 장려상</h4>
+          <p class="award-row-desc">STEP UP : 스마트폰 센서 연동 크로스 디바이스 리듬 게임</p>
+        </div>
+      </div>
+      <div class="award-row">
+        <span class="award-row-date">2025.11</span>
+        <div>
+          <h4 class="award-row-title">Google AI Essentials</h4>
+          <p class="award-row-desc">AI 도구를 활용한 개발 생산성 및 트렌드 학습</p>
+        </div>
+      </div>
+      <div class="award-row">
+        <span class="award-row-date">2024.09</span>
+        <div>
+          <h4 class="award-row-title">GTQ 1급 (GTQ Grade 1)</h4>
+          <p class="award-row-desc">Adobe 툴 활용 및 디자이너와의 원활한 협업</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Contact Section -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2>Let's Work Together</h2>
+    </div>
+
+    <!-- Contact List -->
+    <div class="contact-list">
+      <a href="mailto:1545thgml@naver.com" class="contact-row copy-email" data-copy-email="1545thgml@naver.com">
+        <span class="contact-row-label">Email</span>
+        <span class="contact-row-value"><span class="copy-email-text">1545thgml@naver.com</span> <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a href="https://github.com/sohee9010" target="_blank" class="contact-row">
+        <span class="contact-row-label">GitHub</span>
+        <span class="contact-row-value">github.com/sohee9010 <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div class="contact-footer">
+      <p>&copy; 2026 Park Sohee. All rights reserved.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Project Detail Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-container">
+    <button class="modal-close" aria-label="Close modal">✕</button>
+    <div class="modal-content" id="modalContent">
+      <!-- Content will be dynamically inserted -->
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script src="js/ribbon-glow.js"></script>
+<script src="script.js?v=redesign"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.initRibbonGlow) {
+      window.initRibbonGlow('hero-ribbon-bg', {
+        background: '#0A0A0F',
+        color1: '#7F52FF',
+        color2: '#3B82F6',
+        speed: 50,
+        size: 100,
+        angle: -180,
+        hover: 100,
+        reach: 260
+      });
+    }
+  });
+</script>
+</body>
+
+</html>

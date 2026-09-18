@@ -1,0 +1,132 @@
+/* ===================================
+   Responsive Design & Mobile Optimization
+   =================================== */
+
+/* Tablet & Mobile (Max Width 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 30px;
+    }
+
+    .hero-headline {
+        font-size: 2.75rem;
+    }
+}
+
+/* Tablet & Mobile (Max Width: 900px) */
+@media (max-width: 900px) {
+
+    /* Contact Section Stack */
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .personal-intro-card {
+        grid-template-columns: 1fr;
+        padding: 40px;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .intro-profile-image {
+        height: 300px;
+    }
+}
+
+/* Mobile (Max Width: 768px) */
+@media (max-width: 768px) {
+
+    /* Profile Card Stack */
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+        gap: 30px;
+    }
+
+    .profile-image-container {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .connect-row {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    /* Archiving Grid - 1 Col */
+    .archiving-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Contact Section - Mobile Horizontal Slider */
+    .contact-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 30px;
+        gap: 20px;
+        /* Hide scrollbar */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .contact-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .contact-form-wrapper,
+    .contact-info-wrapper {
+        flex: 0 0 90%;
+        min-width: 90%;
+        scroll-snap-align: center;
+        margin: 0;
+        /* Align perfectly */
+    }
+
+    /* Adjust sizing */
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+}
+
+/* Small Mobile (Max Width 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .hero-headline {
+        font-size: 2.1rem;
+    }
+
+    .btn {
+        width: 100%;
+        /* Full width buttons */
+        justify-content: center;
+    }
+
+    .hero-cta {
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .contact-form-wrapper,
+    .contact-info-wrapper {
+        padding: 25px;
+    }
+}

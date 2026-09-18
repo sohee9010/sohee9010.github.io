@@ -1,0 +1,181 @@
+/* ===================================
+   Hero Section (Minimal Typography Intro)
+   Static — no floating badges, no cycling text.
+   =================================== */
+.hero {
+    /* Local dark-theme text override — the ribbon glow now renders on a
+       near-black canvas, so hero text needs to stay light regardless of
+       the (light) global theme. */
+    --color-text-primary: #F2F2F5;
+    --color-text-secondary: #9C9CAB;
+
+    min-height: 145vh;
+    margin-bottom: 0;
+    position: relative;
+    overflow: hidden;
+    background: #0A0A0F;
+}
+
+/* WebGL Ribbon Glow background */
+.hero-ribbon-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: auto;
+}
+
+/* Fade the dark canvas into the light page background below.
+   Eased multi-stop gradient (not a flat 2-stop linear) so the transition
+   reads as gradual instead of visibly "cutting off". */
+.hero::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 520px;
+    background: linear-gradient(to bottom,
+            rgba(247, 247, 250, 0) 0%,
+            rgba(247, 247, 250, 0.02) 25%,
+            rgba(247, 247, 250, 0.08) 42%,
+            rgba(247, 247, 250, 0.22) 56%,
+            rgba(247, 247, 250, 0.45) 68%,
+            rgba(247, 247, 250, 0.72) 79%,
+            rgba(247, 247, 250, 0.9) 89%,
+            rgba(247, 247, 250, 1) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Anchored to the center of the first viewport (50vh), independent of the
+   section's taller total height — so the name stays screen-centered even
+   though the dark background/fade extends further down for the scroll effect. */
+.hero-intro {
+    position: absolute;
+    top: 50vh;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    width: calc(100% - 48px);
+    max-width: 920px;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.hero-intro * {
+    pointer-events: auto;
+}
+
+.hero-eyebrow {
+    display: block;
+    font-size: clamp(1.2rem, 0.5vw + 1.05rem, 1.45rem);
+    font-weight: 600;
+    color: #B9A3FF;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* The name leads, but doesn't dominate the whole section */
+.hero-headline {
+    font-size: clamp(2.3rem, 2.2vw + 1.8rem, 3.6rem);
+    text-align: left;
+    line-height: 1.15;
+    margin-bottom: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 6px 28px rgba(0, 0, 0, 0.55);
+}
+
+.hero-headline-suffix {
+    color: var(--color-text-secondary);
+    font-weight: 700;
+}
+
+.hero-tagline {
+    font-size: clamp(1.4rem, 0.9vw + 1.15rem, 1.9rem);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 4px 20px rgba(0, 0, 0, 0.5);
+    margin-bottom: 28px;
+}
+
+.hero-tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    opacity: 0.75;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 4px 20px rgba(0, 0, 0, 0.5);
+    margin-bottom: 36px;
+}
+
+.hero-social {
+    display: flex;
+    gap: 20px;
+}
+
+.hero-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--color-text-primary);
+    font-size: 1.3rem;
+    background: rgba(255, 255, 255, 0.04);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.hero-social a:hover {
+    border-color: rgba(127, 82, 255, 0.5);
+    background: rgba(127, 82, 255, 0.12);
+    transform: translateY(-3px);
+}
+
+.text-gradient {
+    background: linear-gradient(120deg, #7F52FF, #3B82F6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+    padding-bottom: 0.05em;
+    text-shadow: none;
+}
+
+/* Secondary action as a plain text link, not a competing button.
+   Also used as a <button> reset elsewhere (e.g. project cards). */
+.hero-link {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.hero-link:hover {
+    color: var(--color-primary);
+    gap: 8px;
+}
+
+/* ===================================
+   Responsive
+   =================================== */
+@media (max-width: 640px) {
+    .hero {
+        min-height: 130vh;
+    }
+}
