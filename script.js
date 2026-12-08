@@ -334,7 +334,7 @@ const projectData = {
     flatMedia: true,
     logoMedia: true,
     period: "2025.11",
-    team: "개인 프로젝트",
+    team: "대학 수업 과제 · 1인 개발",
     role: "안드로이드 앱 개발",
     status: "완료",
     description: "읽고 싶은 책, 읽는 중인 책, 다 읽은 책을 한곳에 모아 기록하는 안드로이드 독서 관리 앱입니다. 책마다 표지, 메모, 평점을 남기고, 상태별 권수와 평균 평점을 통계 화면에서 확인할 수 있습니다.",
