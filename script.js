@@ -229,7 +229,7 @@ const projectData = {
     title: "백화점 통합 관리 플랫폼",
     modalTitleColor: "#333333",
     subtitle: "쇼핑·결제부터 어드민 재고 관리까지 아우르는 이커머스 웹 플랫폼",
-    image: "images/제목 없는 비디오 - Clipchamp로 제작.mp4",
+    image: "images/project_2-thumb.png",
     flatMedia: true,
     period: "2025.08 (2주)",
     team: "팀 프로젝트 (4명)",
@@ -247,7 +247,7 @@ const projectData = {
     challenges: "팀원 4명이 각자 만든 화면과 기능이 하나의 서비스처럼 보이도록, 공통 UI 컴포넌트를 먼저 정리하고 TypeScript 타입으로 데이터 형태를 맞추는 작업이 중요했습니다. Supabase에서 받아오는 데이터 구조를 고려해 화면을 설계했습니다.",
     results: "팀장으로 일정과 역할을 나누고, UI 컴포넌트와 주요 사용자 페이지를 맡아 2주 안에 결제와 관리자 기능까지 갖춘 서비스를 완성해 Vercel에 배포했습니다.",
     github: "https://github.com/sohee9010/shopping-mall-website.git",
-    demo: "https://shopping-mall-website.vercel.app/",
+    demo: "https://sohee9010.github.io/shopping-mall-website/",
     images: [
       "images/project_2.jpg",
       "images/project_2-1.png",
