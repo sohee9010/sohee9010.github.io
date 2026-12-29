@@ -9,6 +9,9 @@
     return;
   }
 
+  // 첫 화면으로 돌아갈 때 이 프로젝트 위치를 찾는 데 쓴다
+  sessionStorage.setItem('lastProject', id);
+
   const p = projectData[index];
   const next = projectData[(index + 1) % projectData.length];
   document.title = `${p.title} | 박소희`;

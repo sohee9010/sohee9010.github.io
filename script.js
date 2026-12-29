@@ -202,19 +202,19 @@ const careerData = {
       date: "2026.06 - 2026.08",
       title: "청년일경험 프로젝트",
       company: "커넥팅더닷츠 주식회사",
-      details: ["째깍섬 플랫폼 상세페이지 UI/UX 개선 8주 프로젝트 참여", "회사 디자인시스템 가이드에 맞춰 화면 재구성", "기획·디자인·개발 전반을 고려한 팀 프로젝트 진행", "실사용자 데이터 기반 개선점 도출 및 화면 설계안 수립"]
+      details: ["째깍섬 상세페이지 개선 화면 5종 설계 (4인 팀, 8주)", "기존 화면과 비교한 투표에서 5종 중 4종 채택", "회사 디자인시스템 가이드에 맞춰 화면 재구성"]
     },
     {
       date: "2025.03 - 2026.01",
       title: "클라우드 활용 풀스택 개발 과정",
       company: "한국정보교육원",
-      details: ["Java Spring & React 기반 웹 애플리케이션 개발", "클라우드 인프라 구축 및 배포 실습", "팀 프로젝트 리딩 및 애자일 협업 경험", "실무 중심의 풀스택 커리큘럼 이수"]
+      details: ["Java Spring & React 기반 웹 애플리케이션 개발", "클라우드 인프라 구축 및 배포 실습", "팀 프로젝트 리딩 및 애자일 협업 경험"]
     },
     {
       date: "2022.03 - 2026.02",
       title: "컴퓨터공학과 학사",
-      company: "Daejin University",
-      details: ["전공 심화 학습: 자료구조, 알고리즘, 소프트웨어공학", "INOSIF 영상동아리 회장 (2025): 동아리 운영 및 콘텐츠 기획 총괄", "컴퓨터공학 과학생회 임원 (2022): 학과 행사 기획 및 학생 복지 증진 활동", "다양한 팀 프로젝트 참여"]
+      company: "대진대학교",
+      details: ["전공 심화 학습: 자료구조, 알고리즘, 소프트웨어공학", "INOSIF 영상동아리 회장 (2025): 동아리 운영 및 콘텐츠 기획 총괄", "컴퓨터공학 과학생회 임원 (2022): 학과 행사 기획 및 학생 복지 증진 활동"]
     }
   ],
   certifications: [
@@ -283,28 +283,46 @@ function renderProjects() {
   if (!mainList || !subList) return;
 
   mainList.innerHTML = projectData.filter(p => !p.sub).map(p => `
-    <article class="pj-card fade-in">
+    <article class="pj-card fade-in" data-id="${p.id}">
       <img class="pj-card-img" src="${p.image}" alt="" loading="lazy">
       <div class="pj-card-body">
-        <p class="pj-card-name">${p.title}</p>
+        <p class="pj-card-name"><strong>${p.title.split(' — ')[0]}</strong> ${p.role}</p>
         <h3 class="pj-card-headline"><a href="project.html?id=${p.id}">${p.headline}</a></h3>
         <dl class="pj-change">
           <div><dt>전</dt><dd>${p.before}</dd></div>
-          <div class="pj-change-after"><dt>후</dt><dd>${p.after}</dd></div>
+          <div class="pj-change-after"><dt>후</dt><dd>${p.after}<span class="pj-change-how">${p.how}</span></dd></div>
         </dl>
-        <p class="pj-card-meta">${p.team}</p>
       </div>
     </article>`).join('');
 
   subList.innerHTML = projectData.filter(p => p.sub).map(p => `
-    <article class="pj-sub fade-in">
+    <article class="pj-sub fade-in" data-id="${p.id}">
       <img class="pj-sub-img" src="${p.image}" alt="" loading="lazy">
-      <p class="pj-card-name">${p.title}</p>
-      <h4 class="pj-sub-headline"><a href="project.html?id=${p.id}">${p.headline}</a></h4>
-      <p class="pj-card-meta">${p.team}</p>
+      <h4 class="pj-sub-headline"><a href="project.html?id=${p.id}">${p.title.split(' — ')[0]}</a></h4>
+      <p class="pj-card-meta">${p.headline}</p>
     </article>`).join('');
 
   document.querySelectorAll('.pj-card, .pj-sub').forEach(el => observer.observe(el));
+  returnToLastProject();
+}
+
+// 프로젝트 페이지에서 돌아오면 방금 본 프로젝트 카드 위치에서 다시 시작한다
+function returnToLastProject() {
+  const id = sessionStorage.getItem('lastProject');
+  sessionStorage.removeItem('lastProject');
+  const nav = performance.getEntriesByType('navigation')[0];
+  const isBack = nav && nav.type === 'back_forward';
+  const card = id && document.querySelector(`[data-id="${id}"]`);
+  if (!card || (!isBack && location.hash !== '#projects')) return;
+
+  history.scrollRestoration = 'manual';
+  const jump = () => card.scrollIntoView({ behavior: 'instant', block: 'center' });
+  jump();
+  // 이미지와 글꼴이 모두 들어온 뒤 한 번 더 맞춘다
+  window.addEventListener('load', () => {
+    jump();
+    setTimeout(() => { history.scrollRestoration = 'auto'; }, 0);
+  }, { once: true });
 }
 
 // ===================================

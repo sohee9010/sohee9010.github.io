@@ -8,21 +8,21 @@
 
 .pj-list {
     display: grid;
-    gap: 88px;
+    gap: 160px;
 }
 
 .pj-card {
     position: relative;
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 56px;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
     align-items: center;
 }
 
 .pj-card-img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: top;
     border: 1px solid var(--color-border);
@@ -30,15 +30,20 @@
 }
 
 .pj-card-name {
+    margin: 0;
     font-size: 0.95rem;
-    font-weight: 700;
     line-height: 1.5;
-    color: var(--color-primary);
+    color: var(--color-text-secondary);
+}
+
+.pj-card-name strong {
+    margin-right: 6px;
+    color: var(--color-text-primary);
 }
 
 .pj-card-headline {
-    margin: 8px 0 24px;
-    font-size: 1.95rem;
+    margin: 12px 0 32px;
+    font-size: 1.9rem;
     font-weight: 800;
     line-height: 1.35;
     letter-spacing: -0.02em;
@@ -107,13 +112,22 @@
     font-weight: 700;
 }
 
+.pj-change-how {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+}
+
 .pj-change-after dt {
     color: #C3AEFF;
 }
 
 /* 서브 프로젝트 */
 .pj-more {
-    margin: 96px 0 28px;
+    margin: 160px 0 32px;
     font-size: 1.4rem;
     font-weight: 800;
 }
@@ -139,8 +153,19 @@
     background: #FFFFFF;
 }
 
-.pj-sub .pj-card-name {
-    font-size: 0.85rem;
+/* 서브 프로젝트는 마우스를 올리거나 키보드로 선택할 때만 색이 보인다 */
+@media (hover: hover) {
+    .pj-sub-img {
+        filter: grayscale(1);
+        opacity: 0.6;
+        transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    .pj-sub:hover .pj-sub-img,
+    .pj-sub:focus-within .pj-sub-img {
+        filter: none;
+        opacity: 1;
+    }
 }
 
 .pj-sub-headline {
@@ -153,7 +178,8 @@
 
 .pj-sub .pj-card-meta {
     margin-top: 6px;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
+    word-break: keep-all;
 }
 
 /* ===================================
@@ -422,7 +448,7 @@
 
 @media (max-width: 900px) {
     .pj-list {
-        gap: 64px;
+        gap: 104px;
     }
 
     .pj-card {
