@@ -274,13 +274,13 @@ const projectData = {
     github: "https://github.com/sohee9010/shopping-mall-website",
     demo: "https://sohee9010.github.io/shopping-mall-website/",
     images: [
-      "images/project_2.jpg",
-      "images/project_2-1.png",
-      "images/project_2-2.png",
-      "images/project_2-3.png",
-      "images/project_2-4.png",
-      "images/project_2-5.png",
-      "images/project_2-6.png"
+      "images/etage-home.jpg",
+      "images/etage-category.jpg",
+      "images/etage-product.jpg",
+      "images/etage-mypage.jpg",
+      "images/etage-merchant.jpg",
+      "images/etage-merchant-orders.jpg",
+      "images/etage-hq.jpg"
     ]
   },
   3: {
@@ -338,7 +338,6 @@ const projectData = {
     challenges: "할 일 목록만으로는 그 일이 어떤 큰 목표로 이어지는지 보이지 않는다는 점에서 출발했습니다. 유사 앱 2개를 비교해, 목표 설계는 만다라트로, 진행 상황은 구슬로 보여 주는 방향을 정했습니다.",
     results: "만다라트 목표 설계부터 구슬뷰, 캘린더, 보관함까지 이어지는 목표 관리 흐름을 2인 팀으로 완성했습니다.",
     github: "https://github.com/sohee9010/Plander",
-    ppt: "https://www.miricanvas.com/login?redirect=%2Fv2%2Fdesign2%2F3ec880a3-0a9a-43b0-8eab-7638a52bec86%3Flocation%3Ddesign%26type%3Dcopy_link%26access%3Dlink%26permission%3Dviewer",
     imagePosition: "left center",
     images: [
       "images/project_4-1.png",
@@ -421,6 +420,50 @@ const projectData = {
       "images/째깍섬ppt/slide-12.png",
       "images/째깍섬ppt/slide-13.png",
       "images/째깍섬ppt/slide-14.png"
+    ]
+  },
+  7: {
+    category: "web",
+    order: 1,
+    title: "소록소록 — 우리말 감정 일기",
+    modalTitleColor: "#2F5D7C",
+    subtitle: "뭉뚱그린 감정 표현을 더 꼭 맞는 우리말로 바꿔 적는 일기",
+    image: "images/soroksorok-cover.jpg",
+    flatMedia: true,
+    period: "2026.12",
+    team: "개인 프로젝트",
+    role: "기획, Claude와 함께 개발",
+    status: "토스 미니앱 · 웹 출시",
+    description: "일기를 쓰면 늘 '짜증 났다', '힘들었다'로 끝나는 게 아쉬워 만든 감정 일기입니다. 하루에 하나씩 우리말을 만나고, 뭉뚱그린 감정 표현을 더 꼭 맞는 낱말로 바꿔 적습니다. 토스 미니앱과 웹으로 출시했습니다.",
+    features: [
+      "오늘의 단어: 윤슬, 숫눈 같은 우리말을 매일 하나씩 소개",
+      "마음사전: '짜증 났다' 같은 표현을 찾아 더 꼭 맞는 낱말로 교체",
+      "꾸미기: 글씨체 3가지와 종이 색 5가지",
+      "낱말 152개의 뜻과 예문을 담은 사전, 10문제 어휘력 테스트",
+      "쓴 글은 서버로 보내지 않고 내 기기에만 저장"
+    ],
+    techStack: ["React", "TypeScript", "Vite", "앱인토스 SDK", "Three.js", "Vitest"],
+    sections: [
+      {
+        title: "구현에서 신경 쓴 부분",
+        text: "한국어 문장이 어색해지지 않게 바꾸고, 한 코드로 토스와 웹에서 모두 동작하게 하는 데 신경 썼습니다.",
+        items: [
+          "<strong>활용형 처리:</strong> '짜증 났', '짜증 나서' 같은 활용형까지 찾고, 원래 어미에 맞춰 새 낱말을 넣음 (친구가 약속을 또 미뤄서 짜증 났다 → 야속했다)",
+          "<strong>저장 방식 분리:</strong> 토스 안에서는 앱인토스 저장소에, 밖에서는 브라우저에 저장",
+          "<strong>체험형 랜딩페이지:</strong> 휴대폰 그림 대신 실제 앱을 넣어, 고른 낱말에 따라 바깥 풍경도 바뀌도록 구현"
+        ]
+      }
+    ],
+    github: "https://github.com/sohee9010/soroksorok",
+    demo: "https://sohee9010.github.io/soroksorok/",
+    report: "https://soroksorok-landing.vercel.app/",
+    reportLabel: "랜딩페이지 체험하기 →",
+    images: [
+      "images/soroksorok-cover.jpg",
+      "images/soroksorok-word.jpg",
+      "images/soroksorok-mind.jpg",
+      "images/soroksorok-paper.jpg",
+      "images/soroksorok-dictionary.jpg"
     ]
   }
 };
@@ -550,7 +593,9 @@ function renderProjectGrid() {
     return;
   }
 
-  const mainIds = filteredProjectIds.filter(id => !projectData[id].sub);
+  const mainIds = filteredProjectIds
+    .filter(id => !projectData[id].sub)
+    .sort((a, b) => (projectData[a].order ?? Number(a)) - (projectData[b].order ?? Number(b)));
   const subIds = filteredProjectIds.filter(id => projectData[id].sub);
 
   const featuredId = mainIds.find(id => projectData[id].featured);
