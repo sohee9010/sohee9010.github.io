@@ -26,8 +26,7 @@
 
   root.innerHTML = `
     <header class="pj-head">
-      <p class="pj-card-name">${p.title}</p>
-      <h1>${p.headline}</h1>
+      <h1>${p.title.split(' — ')[0]}</h1>
       <p class="pj-desc">${p.oneLiner}</p>
       <p class="pj-meta">${p.period}<br>${p.team}</p>
       <div class="pj-links">
@@ -45,8 +44,14 @@
       <h2>${c.title}</h2>
       ${c.note ? `<p class="pj-note">${c.note}</p>` : ''}
       <dl class="pj-change">
-        <div><dt>문제</dt><dd>${c.problem}</dd></div>
-        <div class="pj-change-after"><dt>결과</dt><dd>${c.result}</dd></div>
+        <div>
+          ${c.shots ? media(c.shots.before, '고치기 전 화면') : ''}
+          <dt>전</dt><dd>${c.problem}</dd>
+        </div>
+        <div class="pj-change-after">
+          ${c.shots ? media(c.shots.after, '고친 뒤 화면') : ''}
+          <dt>후</dt><dd>${c.result}</dd>
+        </div>
       </dl>
       <div class="pj-how">
         <h3>이렇게 해결했습니다</h3>

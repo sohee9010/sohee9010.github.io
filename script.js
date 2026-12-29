@@ -282,18 +282,24 @@ function renderProjects() {
   const subList = document.getElementById('project-sublist');
   if (!mainList || !subList) return;
 
-  mainList.innerHTML = projectData.filter(p => !p.sub).map(p => `
+  mainList.innerHTML = projectData.filter(p => !p.sub).map(p => {
+    const [name, kind] = p.title.split(' — ');
+    return `
     <article class="pj-card fade-in" data-id="${p.id}">
       <img class="pj-card-img" src="${p.image}" alt="" loading="lazy">
       <div class="pj-card-body">
-        <p class="pj-card-name"><strong>${p.title.split(' — ')[0]}</strong> ${p.role}</p>
-        <h3 class="pj-card-headline"><a href="project.html?id=${p.id}">${p.headline}</a></h3>
-        <dl class="pj-change">
-          <div><dt>전</dt><dd>${p.before}</dd></div>
-          <div class="pj-change-after"><dt>후</dt><dd>${p.after}<span class="pj-change-how">${p.how}</span></dd></div>
+        <h3 class="pj-card-title"><a href="project.html?id=${p.id}">${name}</a></h3>
+        ${kind ? `<p class="pj-card-kind">${kind}</p>` : ''}
+        <p class="pj-card-desc">${p.oneLiner}</p>
+        <dl class="pj-facts">
+          <div><dt>역할</dt><dd>${p.role}</dd></div>
+          <div><dt>기간</dt><dd>${p.period}</dd></div>
+          <div><dt>기술</dt><dd>${p.techStack.slice(0, 4).join(', ')}</dd></div>
         </dl>
+        <p class="pj-card-solved">${p.headline}</p>
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
   subList.innerHTML = projectData.filter(p => p.sub).map(p => `
     <article class="pj-sub fade-in" data-id="${p.id}">
