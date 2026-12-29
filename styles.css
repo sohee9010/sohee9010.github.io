@@ -18,8 +18,8 @@
 @import url('css/hero.css');
 
 /* All Sections - Profile, Skills, Projects, Career, Contact, etc. */
-@import url('css/sections.css?v=20261229h');
-@import url('css/projects.css?v=20261229h');
+@import url('css/sections.css?v=20261229i');
+@import url('css/projects.css?v=20261229i');
 @import url('css/email-copy.css');
 @import url('css/qr.css');
 
@@ -27,4 +27,4 @@
 @import url('css/animations.css');
 
 /* Responsive Design */
-@import url('css/responsive.css?v=20261229h');
+@import url('css/responsive.css?v=20261229i');

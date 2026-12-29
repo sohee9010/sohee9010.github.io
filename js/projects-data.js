@@ -146,9 +146,10 @@ const projectData = [
     cases: [
       {
         title: "낱말을 바꾸면 문장이 어색해지는 문제",
-        problem: "'짜증 나다'만 찾으면 '짜증 났다', '짜증 나서'를 놓치고, 낱말만 갈아 끼우면 어미가 맞지 않습니다.",
+        problem: "'짜증 났다'처럼 뭉뚱그린 말은 형태가 자주 바뀝니다. 기본형 '짜증 나다'로만 찾으면 놓치고, 낱말만 갈아 끼우면 어미가 맞지 않습니다.",
         action: "형태소 분석기 없이 한글 음절을 초성·중성·종성으로 분해해, 어미 16종과 ㅂ·ㅎ 불규칙 같은 활용을 규칙으로 만들었습니다. 찾은 어미를 기억했다가 새 낱말에도 같은 어미를 붙입니다.",
-        result: "'약속을 또 미뤄서 짜증 났다'가 '약속을 또 미뤄서 야속했다'로 자연스럽게 바뀝니다.",
+        result: "형태가 바뀌어도 찾아내고, 고른 낱말을 '야속했다'처럼 문장에 맞는 형태로 넣어 줍니다.",
+        shots: { before: "images/soroksorok-word-before.jpg", after: "images/soroksorok-word-after.jpg" },
         image: "images/soroksorok-mind.jpg",
         tall: true
       },
