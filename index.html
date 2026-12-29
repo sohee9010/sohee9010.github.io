@@ -30,7 +30,7 @@
 
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261229d">
   <link rel="stylesheet" href="css/contact-enhanced.css">
 </head>
 
@@ -313,22 +313,14 @@
   <div class="container">
     <div class="section-header">
       <h2>Projects</h2>
-      <p>직접 기획하고 만든 프로젝트들입니다.</p>
+      <p>어떤 문제를 발견했고, 어떻게 해결했는지 정리했습니다.</p>
     </div>
 
-    <!-- Project List (row-based, image + text) -->
-    <div class="project-list" id="project-viewport-grid">
-      <!-- Project rows injected by JS -->
-    </div>
+    <!-- js/projects-data.js 내용을 script.js가 채운다 -->
+    <div class="pj-list" id="project-list"></div>
 
-    <!-- Sub Projects: compact list, no banner image -->
-    <div class="sub-projects">
-      <h3 class="sub-projects-heading">Sub Projects</h3>
-      <div class="project-sublist" id="project-sublist">
-        <!-- Sub project rows injected by JS -->
-      </div>
-    </div>
-
+    <h3 class="pj-more">다른 프로젝트</h3>
+    <div class="pj-sublist" id="project-sublist"></div>
   </div>
 </section>
 
@@ -400,19 +392,10 @@
   </div>
 </section>
 
-<!-- Project Detail Modal -->
-<div class="modal-overlay" id="projectModal">
-  <div class="modal-container">
-    <button class="modal-close" aria-label="Close modal">✕</button>
-    <div class="modal-content" id="modalContent">
-      <!-- Content will be dynamically inserted -->
-    </div>
-  </div>
-</div>
-
 <!-- JavaScript -->
 <script src="js/ribbon-glow.js"></script>
-<script src="script.js?v=20261229b"></script>
+<script src="js/projects-data.js?v=20261229d"></script>
+<script src="script.js?v=20261229d"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     if (window.initRibbonGlow) {
