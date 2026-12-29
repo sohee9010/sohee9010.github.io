@@ -5,11 +5,11 @@ const projectData = [
   {
     id: "etage",
     title: "ÉTAGE — 백화점 온라인 쇼핑몰",
-    role: "4인 팀 팀장, 이후 혼자 고도화",
+    role: "4인 팀 팀장, 이후 혼자 고도화 (Claude 활용)",
     headline: "주문·결제·권한 문제 20건과 화면 오류를 고쳤습니다",
     oneLiner: "여러 브랜드가 입점한 쇼핑몰과 본사·입점사 관리자 시스템",
     period: "팀 2025.08 (2주) · 개인 2026.11 ~",
-    team: "4인 팀 팀장 → 혼자 고도화",
+    team: "4인 팀 팀장 → 혼자 고도화 (Claude 활용)",
     image: "images/project_2-thumb.png",
     metrics: [
       {
@@ -30,7 +30,7 @@ const projectData = [
       }
     ],
     myRole: [
-      "<strong>개인 고도화 (2026.11 ~, 혼자):</strong> DB 복원, 결함 수정, 결제·재고·권한 재설계, 배포 자동화, AI 추천",
+      "<strong>개인 고도화 (2026.11 ~, 혼자):</strong> DB 복원, 결함 수정, 결제·재고·권한 재설계, 배포 자동화, AI 추천 (Claude 활용)",
       "<strong>팀 프로젝트 (2025.08, 4인 팀장):</strong> 일정·역할 분담, UI 컴포넌트와 사용자 화면. 당시 결제·관리자·DB는 팀원이 담당"
     ],
     cases: [
@@ -206,11 +206,11 @@ const projectData = [
   {
     id: "tictoc",
     title: "째깍섬 상세페이지 UX 개선",
-    role: "4인 팀, 디자인 설계 담당",
+    role: "4인 팀, 고객 인터뷰 총괄과 디자인 설계",
     headline: "재예약을 막던 정보 부족을 화면 5종으로 풀어, 4종이 채택됐습니다",
     oneLiner: "아이 체험 프로그램을 다시 예약하지 않는 이유를 찾아 화면으로 고친 기업 협업",
     period: "2026.06 - 2026.08 (8주)",
-    team: "4인 팀 · 디자인 설계 담당",
+    team: "4인 팀 · 고객 인터뷰 총괄, 디자인 설계",
     image: "images/째깍섬표지.png",
     metrics: [
       {
@@ -227,7 +227,7 @@ const projectData = [
       }
     ],
     myRole: [
-      "<strong>내가 맡은 일:</strong> 디자인 설계. 기존 화면과 개선 화면(AS-IS / TO-BE) 5종 제작",
+      "<strong>내가 맡은 일:</strong> 고객 인터뷰 총괄(보호자 5명), 디자인 설계. 기존 화면과 개선 화면(AS-IS / TO-BE) 5종 제작",
       "<strong>팀원이 맡은 일:</strong> 총괄, 데이터 분석, 디자인 시스템"
     ],
     cases: [
