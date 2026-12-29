@@ -185,7 +185,7 @@ fadeElements.forEach((el) => {
 });
 
 // Console Easter Egg
-console.log('%c Developed by Your Name ', 'background: #3B82F6; color: #fff; border-radius: 3px; padding: 5px; font-weight: bold;');
+console.log('%c Developed by Park Sohee ', 'background: #3B82F6; color: #fff; border-radius: 3px; padding: 5px; font-weight: bold;');
 
 // ===================================
 // Project Data
@@ -226,27 +226,52 @@ const projectData = {
   2: {
     category: "web",
     featured: true,
-    title: "백화점 통합 관리 플랫폼",
+    title: "ÉTAGE — 백화점 통합 관리 플랫폼",
     modalTitleColor: "#333333",
-    subtitle: "쇼핑·결제부터 어드민 재고 관리까지 아우르는 이커머스 웹 플랫폼",
+    subtitle: "쇼핑·결제부터 입점사·본사 관리까지 아우르는 이커머스 웹 플랫폼",
     image: "images/project_2-thumb.png",
     flatMedia: true,
-    period: "2025.08 (2주)",
-    team: "팀 프로젝트 (4명)",
-    role: "팀장, UI 컴포넌트·주요 사용자 페이지 구현",
-    status: "완료",
-    description: "다양한 브랜드와 카테고리를 취급하는 백화점 쇼핑몰입니다. 상품 탐색부터 장바구니, 토스페이먼츠 결제까지 이어지는 구매 흐름과, 관리자(Admin) 페이지에서 상품 입점·재고·회원을 관리하는 기능을 갖춘 통합 웹 플랫폼을 4인 팀으로 2주 동안 만들었습니다.",
+    period: "팀 2025.08 (2주) · 개인 2026.11 ~",
+    team: "팀 프로젝트 (4명) → 개인 고도화 (1명)",
+    role: "팀장, UI 컴포넌트·사용자 페이지 → 고도화 전체",
+    status: "운영 · 고도화 진행 중",
+    description: "여러 브랜드가 입점한 백화점 쇼핑몰과, 본사·입점사가 함께 쓰는 관리자 시스템입니다. 4인 팀으로 2주 동안 만든 뒤, 2026년 11월부터 혼자 사라진 DB를 복원하고 주문·결제·재고·권한 문제 20건을 재현해 고쳤습니다.",
     features: [
-      "브랜드 및 카테고리별 상품 큐레이션",
-      "장바구니, 실제 결제 연동, 주문 내역 조회 프로세스",
-      "관리자 대시보드 (입점, 재고, 매출 관리)",
-      "회원 등급제 및 포인트 시스템",
-      "반응형 웹 디자인 적용"
+      "고객: 상품 검색, 색상·사이즈 옵션 선택, 쿠폰, 토스페이먼츠 결제(테스트 모드), 취소·반품 신청",
+      "입점사: 상품 등록, 자기 브랜드 주문의 발송·배송 처리, 문의 답변",
+      "본사: 상품 검수, 입점 승인, 환불 처리, 매출 대시보드"
     ],
-    techStack: ["React", "TypeScript", "Supabase", "Tailwind CSS", "Toss Payments"],
-    challenges: "팀원 4명이 각자 만든 화면과 기능이 하나의 서비스처럼 보이도록, 공통 UI 컴포넌트를 먼저 정리하고 TypeScript 타입으로 데이터 형태를 맞추는 작업이 중요했습니다. Supabase에서 받아오는 데이터 구조를 고려해 화면을 설계했습니다.",
-    results: "팀장으로 일정과 역할을 나누고, UI 컴포넌트와 주요 사용자 페이지를 맡아 2주 안에 결제와 관리자 기능까지 갖춘 서비스를 완성해 Vercel에 배포했습니다.",
-    github: "https://github.com/sohee9010/shopping-mall-website.git",
+    techStack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Toss Payments", "GitHub Actions"],
+    sections: [
+      {
+        title: "팀 프로젝트 (2025.08, 2주)",
+        text: "팀장으로 일정과 역할을 나누고, UI 컴포넌트와 사용자 화면을 맡았습니다. 팀원 4명이 만든 화면이 하나의 서비스처럼 보이도록 공통 UI 컴포넌트를 먼저 정리하고 TypeScript 타입으로 데이터 형태를 맞췄습니다."
+      },
+      {
+        title: "개인 고도화 (2026.11 ~)",
+        text: "프로젝트가 끝난 뒤 DB가 사라져 사이트가 동작하지 않았습니다. 코드를 거꾸로 읽어 DB 구조를 복원하고, 문제를 재현하는 스크립트를 만들어 수정 전후를 비교했습니다. 재현한 20건은 모두 해결했습니다.",
+        items: [
+          "<strong>주문 금액:</strong> 489,000원 상품을 100원에 주문할 수 있던 문제 → 서버가 DB 가격으로 다시 계산",
+          "<strong>재고:</strong> 재고 1개에 동시 주문 10건이 모두 성공하던 문제 → 1건만 성공, 9건은 재고 부족으로 거절",
+          "<strong>결제:</strong> 가짜 결제 키로 '결제완료' 주문이 생기던 문제 → 토스 승인 API로 확인한 뒤에만 결제완료 처리",
+          "<strong>권한:</strong> 고객이 자기 정보를 고쳐 관리자가 될 수 있던 문제 → 역할을 별도 테이블로 옮기고 행 단위 보안(RLS) 적용",
+          "<strong>배포:</strong> PR마다 린트·타입 검사·빌드를 통과해야 GitHub Pages에 배포. 도입하면서 타입 오류 133개를 0개로 정리"
+        ]
+      },
+      {
+        title: "AI 대안 추천 (2026.12, 로컬 검증 완료 · 배포 전)",
+        text: "옷 사진과 문장을 넣으면 조건에 맞는 상품을 최대 5개까지 이유와 함께 추천합니다. AI는 DB에서 거른 후보 안에서만 고르고, 서버가 가격과 재고를 다시 확인합니다.",
+        items: [
+          "\"울 슬랙스\"라고 써도 스커트가 섞이는 약점을 찾아, 옷 종류를 필수 조건으로 추가",
+          "수정 전에 정해 둔 새 문장 테스트 12개에서 조건 일치율 81% → 100% (가상 상품 데이터 기준)"
+        ]
+      },
+      {
+        title: "테스트 계정",
+        text: "일반 고객 customer@etage.test · GOLD 고객 vip@etage.test / 비밀번호 etage1234!<br>결제는 테스트 모드라 실제로 청구되지 않습니다."
+      }
+    ],
+    github: "https://github.com/sohee9010/shopping-mall-website",
     demo: "https://sohee9010.github.io/shopping-mall-website/",
     images: [
       "images/project_2.jpg",
@@ -381,7 +406,6 @@ const projectData = {
     results: "5개 개선안 중 4개(타임라인, 재방문 Alert, 선생님 프로필, 편의시설)가 TO-BE 87~100% 지지로 채택되어 실제 상세페이지에 반영이 확정됐습니다.",
     report: "https://sohee9010.github.io/tictoccroc-ab-progress/%EC%A7%B8%EA%B9%8D%EC%84%AC_%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C.html",
     reportLabel: "UX 개선 디자인 보러가기 →",
-    ppt: "https://file.notion.com/f/f/71a214cb-c69e-4626-a146-2dcfe6c6abbb/98641cfe-5dd5-4e89-97d5-e67b2883e818/%E1%84%89%E1%85%A5%E1%86%BC%E1%84%8C%E1%85%A1%E1%86%BC%E1%84%8C%E1%85%AE%E1%86%BC%E1%84%83%E1%85%A9%E1%86%A8_%E1%84%89%E1%85%A5%E1%86%BC%E1%84%80%E1%85%AA%E1%84%80%E1%85%A9%E1%86%BC%E1%84%8B%E1%85%B2%E1%84%92%E1%85%AC_%E1%84%87%E1%85%A1%E1%86%AF%E1%84%91%E1%85%AD%E1%84%8C%E1%85%A1%E1%84%85%E1%85%AD(%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC).pdf?table=block&id=3cf8c49a-fb65-8084-8069-c9471a0d5e49&spaceId=71a214cb-c69e-4626-a146-2dcfe6c6abbb&expirationTimestamp=1789761600000&signature=Rm3ytW6_BCkcJ19WPdUGCWlvomzhW2ayZUjJ_GwV5sI&downloadName=%E1%84%89%E1%85%A5%E1%86%BC%E1%84%8C%E1%85%A1%E1%86%BC%E1%84%8C%E1%85%AE%E1%86%BC%E1%84%83%E1%85%A9%E1%86%A8_%E1%84%89%E1%85%A5%E1%86%BC%E1%84%80%E1%85%AA%E1%84%80%E1%85%A9%E1%86%BC%E1%84%8B%E1%85%B2%E1%84%92%E1%85%AC_%E1%84%87%E1%85%A1%E1%86%AF%E1%84%91%E1%85%AD%E1%84%8C%E1%85%A1%E1%84%85%E1%85%AD%28%E1%84%89%E1%85%AE%E1%84%8C%E1%85%A5%E1%86%BC%29.pdf",
     images: [
       "images/째깍섬ppt/slide-1.png",
       "images/째깍섬ppt/slide-2.png",
@@ -720,15 +744,16 @@ function showProjectModal(projectId) {
         </div>
       </div>
 
+      ${(project.sections || [
+        { title: '도전 과제', text: project.challenges },
+        { title: '성과', text: project.results }
+      ]).map(section => `
       <div class="modal-section">
-        <h3>도전 과제</h3>
-        <p>${project.challenges}</p>
+        <h3>${section.title}</h3>
+        <p>${section.text}</p>
+        ${section.items ? `<ul>${section.items.map(item => `<li>${item}</li>`).join('')}</ul>` : ''}
       </div>
-
-      <div class="modal-section">
-        <h3>성과</h3>
-        <p>${project.results}</p>
-      </div>
+      `).join('')}
 
       <div class="modal-links">
         ${project.github ? `
